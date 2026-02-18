@@ -1,0 +1,214 @@
+:root {
+    --pastel: #ffd1dc;
+    --soft-pink: #ffb7c5;
+    --red: #ff4d4d;
+    --scarlet: #9b111e;
+    /* content size adjustment */
+    --item-size: 180px; 
+    --zoom-size: 450px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* lowercase aesthetic as requested */
+    text-transform: lowercase;
+}
+
+body {
+    background: var(--pastel);
+    font-family: 'VT323', monospace;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    color: var(--scarlet);
+    cursor: crosshair;
+}
+
+/* 2. overlays (intro & sad screen) */
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: var(--pastel);
+    z-index: 2000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hidden { display: none !important; }
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(10px);
+    padding: 3rem;
+    text-align: center;
+    border: 4px solid var(--scarlet);
+    box-shadow: 10px 10px 0px var(--red);
+}
+
+.pixel-border { border: 4px solid var(--scarlet); }
+
+/* 3. typography */
+.poetic-text { 
+    font-size: 2rem; 
+    margin-bottom: 2rem; 
+    line-height: 1.2; 
+    max-width: 600px;
+}
+
+.title { 
+    font-size: 5rem; 
+    text-shadow: 4px 4px 0 white; 
+}
+
+.subtitle { 
+    font-size: 1.6rem; 
+    color: var(--red); 
+    margin-top: -10px;
+}
+
+/* 4. buttons */
+.pixel-btn {
+    font-family: 'VT323';
+    font-size: 1.8rem;
+    padding: 12px 28px;
+    cursor: pointer;
+    background: white;
+    border: 3px solid var(--scarlet);
+    color: var(--scarlet);
+    margin: 10px;
+    transition: 0.2s ease;
+}
+
+.pixel-btn:hover {
+    background: var(--red);
+    color: white;
+    transform: translateY(-5px);
+    box-shadow: 0 5px 0 var(--scarlet);
+}
+
+.secondary { background: var(--soft-pink); }
+
+.back-link {
+    margin-top: 20px;
+    background: none;
+    border: 2px solid var(--scarlet);
+    font-family: 'VT323';
+    color: var(--scarlet);
+    padding: 6px 16px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.back-link:hover { background: white; }
+
+/* 5. heart layout (accurate size & spacing) */
+#heart-layout {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.item {
+    position: absolute;
+    width: var(--item-size);
+    height: var(--item-size);
+    background: white;
+    border: 4px solid var(--scarlet);
+    padding: 6px;
+    z-index: 10;
+    cursor: pointer;
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.item img, .item video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+}
+
+/* coordinates: adjusted for big items and wide middle space */
+/* top lobes */
+.v1 { transform: translate(-280px, -240px); } 
+.v2 { transform: translate(-130px, -340px); }  
+.v3 { transform: translate(130px, -340px); }   
+.v4 { transform: translate(280px, -240px); }  
+/* bottom section */
+.p1 { transform: translate(-200px, 140px); }   
+.p2 { transform: translate(200px, 140px); }    
+.p3 { transform: translate(0px, 320px); }     
+
+/* 6. interactive pop (zoom) effect */
+.item.zoomed {
+    position: fixed;
+    top: 50% !important;
+    left: 50% !important;
+    width: var(--zoom-size);
+    height: var(--zoom-size);
+    transform: translate(-50%, -50%) scale(1) !important;
+    z-index: 3000;
+    animation: none !important;
+    box-shadow: 0 0 80px rgba(155, 17, 30, 0.6);
+}
+
+.center-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 5;
+    pointer-events: none;
+}
+.center-content button, .center-content h1, .center-content p {
+    pointer-events: all;
+}
+
+/* 7. animations */
+@keyframes floatY {
+    0%, 100% { margin-top: 0; }
+    50% { margin-top: -25px; }
+}
+
+.float-1 { animation: floatY 4s ease-in-out infinite; }
+.float-2 { animation: floatY 5s ease-in-out infinite 0.7s; }
+.float-3 { animation: floatY 6s ease-in-out infinite 1.2s; }
+
+.section-anim { animation: fadeIn 0.8s ease; }
+@keyframes fadeIn { 
+    from { opacity: 0; transform: scale(0.95); } 
+    to { opacity: 1; transform: scale(1); } 
+}
+
+/* 8. click effect (pixel heart) */
+.heart-pixel {
+    position: fixed;
+    width: 18px;
+    height: 18px;
+    background: var(--red);
+    pointer-events: none;
+    clip-path: polygon(50% 15%, 80% 0%, 100% 35%, 50% 100%, 0% 35%, 20% 0%);
+    z-index: 5000;
+    animation: heartBurst 0.8s forwards;
+}
+
+@keyframes heartBurst {
+    to { transform: translateY(-120px) scale(1.8); opacity: 0; }
+}
+
+.sad-face { 
+    font-size: 10rem; 
+    color: var(--scarlet); 
+    margin-bottom: 1rem; 
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}

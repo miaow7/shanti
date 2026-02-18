@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>meow</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+</head>
+<body onclick="spawnHeart(event)">
+
+    <audio id="bgMusic" loop>
+        <source src="be with you.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="intro-modal" class="overlay">
+        <div class="glass-card section-anim">
+            <p class="poetic-text">would you like to step inside?</p>
+            <div class="btn-group">
+                <button class="pixel-btn" onclick="initExperience()">take a look</button>
+                <button class="pixel-btn secondary" onclick="showSadness()">stay behind</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="sad-screen" class="overlay hidden">
+        <div class="glass-card section-anim">
+            <div class="sad-face">:(</div> 
+            <p class="poetic-text">why did you choose to stay behind? don’t you want to see what’s inside?</p>
+            <button class="pixel-btn" onclick="goBack()">return</button>
+        </div>
+    </div>
+
+    <main id="main-stage" class="hidden">
+        <div class="center-content">
+            <h1 class="title">: )</h1>
+            <p class="subtitle">jeg liker deg så godt</p>
+            <button class="back-link" onclick="goBack()">return</button>
+        </div>
+
+        <div id="heart-layout">
+
+            <div class="item vid v1 float-1" onclick="popItem(this, event)">
+                <video src="FIRST.mp4" autoplay loop muted playsinline></video>
+            </div>
+            <div class="item vid v2 float-2" onclick="popItem(this, event)">
+                <video src="SECOND.mp4" autoplay loop muted playsinline></video>
+            </div>
+            <div class="item vid v3 float-3" onclick="popItem(this, event)">
+                <video src="THIRD.mp4" autoplay loop muted playsinline></video>
+            </div>
+            <div class="item vid v4 float-1" onclick="popItem(this, event)">
+                <video src="FOURTH.mp4" autoplay loop muted playsinline></video>
+            </div>
+            
+            <div class="item pic p1 float-2" onclick="popItem(this, event)">
+                <img src="CODM.jpg" alt="pic 1">
+            </div>
+            <div class="item pic p2 float-3" onclick="popItem(this, event)">
+                <img src="RB.jpg" alt="pic 2">
+            </div>
+            <div class="item pic p3 float-1" onclick="popItem(this, event)">
+                <img src="FN.jpg" alt="pic 3">
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
